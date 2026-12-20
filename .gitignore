@@ -1,6 +1,7 @@
 # 运行输出与缓存
 outputs/
 .cache/
+examples/*/runs/
 __pycache__/
 *.pyc
 .pytest_cache/

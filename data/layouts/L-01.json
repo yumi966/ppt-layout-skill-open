@@ -4,10 +4,11 @@
   "kind": "流程图",
   "family": "横向四步等宽卡片流",
   "status": "prototype",
+  "skeleton_version": 2,
   "source": {
     "origin": "原创",
     "created": "2026-12-20",
-    "method": "文本提示经 Gemini（Nano Banana 3）生成极简骨架",
+    "method": "文本提示经 Gemini（Nano Banana 3）生成并迭代为 v2 骨架（采用第 4 轮）",
     "license": "自有原型 / MIT",
     "canva_used_as_input": false
   },
@@ -19,6 +20,7 @@
   "reading_order": "left-to-right",
   "skeleton": "assets/skeletons/L-01-横向四步流程.png",
   "skeleton_prompt": "prompts/skeletons/L-01-skeleton.txt",
+  "v1_archive": "docs/archive/L-01-v1-横向四步流程.png",
   "zones": [
     {
       "id": "title",
@@ -41,12 +43,14 @@
   "avoid": ["环形流程", "步骤超过 6 个", "需要上下层级的架构图"],
   "motion_candidates": ["M-01", "M-02"],
   "verification": {
-    "method": "Gemini 生成后做 Windows OCR、连通域与像素测量",
+    "method": "Gemini 生成后做 Windows OCR、连通域与像素测量（辅助）",
     "facts": [
-      "四个卡片列带 x=73–325 / 388–640 / 703–955 / 1018–1270，宽 253px，中心间距 315px",
-      "相邻卡片间共 3 个 30×16px 的深色箭头连通域（x 起点 342 / 657 / 972）",
-      "编号 01–04 全部存在；01 在整图 OCR 中漏读，裁剪放大后读到",
-      "最大饱和度 7，彩色像素占比 0%"
+      "骨架 v2（第 4 轮）：主标题深灰带 x=70–535、y=70–191（465×121px）",
+      "四张卡片标题带 y=246–358、宽 270px，x 起点 70 / 381 / 693 / 1004，间距约 41px",
+      "卡片区（含标题带）y=246–685，高 440px，占 756 的 58.2%（略低于 DG-01 的 60–72%，用户决定先用此图跑测试）；底部留白 71px = 9.4%",
+      "每张卡片有 4 条正文占位条，y=412 / 479 / 546 / 613（高约 20px）；3 个向右箭头 22–23×21px，x 起点 349 / 661 / 972",
+      "编号 01–04 全部存在；OCR 需裁剪并反色（01 由字符画确认）",
+      "纯灰度，最大饱和度 8，彩色像素占比 0%"
     ]
   }
 }

@@ -68,6 +68,14 @@ class LayoutDataTests(unittest.TestCase):
         self.assertEqual(r.returncode, 2)
         self.assertIn("未知版式", r.stderr)
 
+    def test_l01_skeleton_is_v2(self):
+        layout = json.loads((ROOT / "data" / "layouts" / "L-01.json").read_text(encoding="utf-8"))
+        self.assertEqual(layout.get("skeleton_version"), 2)
+        self.assertTrue((ROOT / layout["v1_archive"]).is_file())
+        facts = " ".join(layout["verification"]["facts"])
+        self.assertIn("58.2%", facts)
+        self.assertIn("骨架 v2", facts)
+
 
 class PromptRuleTests(unittest.TestCase):
     def test_v5_rules_include_design_gate_and_chinese_linebreak(self):
