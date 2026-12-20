@@ -1,0 +1,56 @@
+{
+  "schema_version": 1,
+  "id": "L-03",
+  "kind": "对比",
+  "family": "左右双栏等权对比",
+  "status": "prototype",
+  "source": {
+    "origin": "原创",
+    "created": "2026-12-20",
+    "method": "文本提示经 Gemini（Nano Banana 3）生成极简骨架",
+    "license": "自有原型 / MIT",
+    "canva_used_as_input": false
+  },
+  "canvas": {
+    "aspect_ratio": "16:9",
+    "reference_px": [1344, 756],
+    "safe_margin": "约 5%"
+  },
+  "reading_order": "left-to-right",
+  "skeleton": "assets/skeletons/L-03-左右对比.png",
+  "alternate_skeletons": ["assets/skeletons/_alternates/L-03-B-左右对比.png"],
+  "skeleton_prompt": "prompts/skeletons/L-03-skeleton.txt",
+  "zones": [
+    {
+      "id": "title",
+      "role": "主标题区",
+      "position": "左上",
+      "width_share": "约 35%",
+      "design_requirement": "主标题必须是大字号 + 深色大色块/标题带或强对比排版，不能是白底小字"
+    },
+    {
+      "id": "columns",
+      "role": "对比栏",
+      "count": 2,
+      "arrangement": "左右并排，等宽等高，顶底对齐，中间留竖向空隙/细分隔线",
+      "labels": ["A", "B"],
+      "items_per_column": 4,
+      "item_layout": "左侧小方块要点符号 + 右侧文字条",
+      "alignment": "两栏对应行对齐，两栏等权",
+      "design_requirement": "两栏要有各自的色块标题区，要点行要有足够字号与行距，避免白底小字"
+    }
+  ],
+  "fit": ["A/B 双方案对比", "左右等权", "每侧 4 条要点"],
+  "avoid": ["三栏以上对比", "需要逐项打勾的矩阵表"],
+  "motion_candidates": [],
+  "verification": {
+    "method": "Gemini 生成后做 Windows OCR、连通域与像素测量",
+    "facts": [
+      "两栏外框各 560×518px，起点 x=70 与 x=714，顶底对齐；中间 x=670–673 有细分隔线",
+      "A/B 标题块各 504×81px；A/B 字形存在（左 x≈336、右 x≈983），A 为黑字压在中灰 #A8A8A8 上",
+      "每栏 4 条要点行 y≈336 / 416 / 497 / 577；左右对应行占位条等长（314 / 373 / 276 / 346px）",
+      "最大饱和度 7，彩色像素占比 0%",
+      "Gemini 一次给出两个候选：A 选为主骨架；B 存为备选变体，其 A/B 为深灰块上的低对比黑字（#000 / #656565）"
+    ]
+  }
+}

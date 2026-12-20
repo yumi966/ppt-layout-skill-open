@@ -1,0 +1,61 @@
+{
+  "schema_version": 1,
+  "id": "L-02",
+  "kind": "时间轴",
+  "family": "横向五节点上下交替时间轴",
+  "status": "prototype",
+  "source": {
+    "origin": "原创",
+    "created": "2026-12-20",
+    "method": "文本提示经 Gemini（Nano Banana 3）生成极简骨架",
+    "license": "自有原型 / MIT",
+    "canva_used_as_input": false
+  },
+  "canvas": {
+    "aspect_ratio": "16:9",
+    "reference_px": [1344, 756],
+    "safe_margin": "约 5%"
+  },
+  "reading_order": "left-to-right",
+  "skeleton": "assets/skeletons/L-02-横向时间轴.png",
+  "skeleton_prompt": "prompts/skeletons/L-02-skeleton.txt",
+  "zones": [
+    {
+      "id": "title",
+      "role": "主标题区",
+      "position": "左上",
+      "width_share": "约 35%",
+      "design_requirement": "主标题必须是大字号 + 深色大色块/标题带或强对比排版，不能是白底小字"
+    },
+    {
+      "id": "axis",
+      "role": "水平时间轴",
+      "position": "中下部，贯穿左右",
+      "nodes": 5,
+      "node_spacing": "等距",
+      "node_labels": "01–05"
+    },
+    {
+      "id": "details",
+      "role": "节点文字块",
+      "count": 5,
+      "arrangement": "上下交替：第 1/3/5 个在轴上方，第 2/4 个在轴下方",
+      "slot_layout": ["标题", "2–3 行正文"],
+      "alignment": "左对齐，宽度一致",
+      "design_requirement": "节点文字块要有清晰标题层级或小色块/标签，整体在画面中要有足够视觉重量"
+    }
+  ],
+  "fit": ["5 个节点", "横向时间顺序", "里程碑或阶段"],
+  "avoid": ["需要严格日期刻度", "超过 5 个节点（应改纵向或删减）"],
+  "motion_candidates": ["M-02"],
+  "verification": {
+    "method": "Gemini 生成后做 Windows OCR、连通域与像素测量",
+    "facts": [
+      "水平轴线约 y=442–445，x=70–1275（宽约 1205px）",
+      "5 个节点文字块的标题条 x=150 / 369 / 588 / 807 / 1026，宽 184px，间距 219px",
+      "第 1/3/5 块在 y≈280，第 2/4 块在 y≈525；标题条高约 26px，正文占位条 2 条各高 14–15px",
+      "节点编号 01–05 全部存在；01 在整图 OCR 中漏读，裁剪放大后读到",
+      "最大饱和度 7，彩色像素占比 0%"
+    ]
+  }
+}
